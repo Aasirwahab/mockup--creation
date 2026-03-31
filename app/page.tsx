@@ -21,9 +21,20 @@ export default function Home() {
   const [customCorners, setCustomCorners] = useState<[Point, Point, Point, Point] | null>(null);
   const [detecting, setDetecting] = useState(false);
 
-  // Auto-detect the green screen region and set corners
+  // Auto-detect the screen region and set corners
   const handleAutoDetect = useCallback(async () => {
-    const baseImage = scene.id === 'custom' && customBgImage ? customBgImage.src : scene.baseImage;
+    // For built-in scenes: just apply the predefined, calibrated corners
+    if (scene.id !== 'custom') {
+      const builtInScene = getSceneById(scene.id);
+      if (builtInScene) {
+        setCustomCorners([...builtInScene.corners]);
+        setIsEditingCorners(true); // Show handles so user can fine-tune
+        return;
+      }
+    }
+
+    // For custom scenes: run pixel-scanning detection
+    const baseImage = customBgImage ? customBgImage.src : scene.baseImage;
     if (!baseImage) return;
 
     setDetecting(true);
@@ -31,9 +42,9 @@ export default function Home() {
       const corners = await autoDetectScreenCorners(baseImage);
       if (corners) {
         setCustomCorners(corners);
-        setIsEditingCorners(true); // Show handles so user can fine-tune
+        setIsEditingCorners(true);
       } else {
-        alert('Could not detect a green screen region in this image. Try using the manual calibrator instead.');
+        alert('Could not detect a screen region in this image. Use "Manual Adjust" to drag the corners yourself.');
       }
     } catch (err) {
       console.error('Auto-detect failed:', err);
@@ -187,7 +198,7 @@ export default function Home() {
                   <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-                {detecting ? "Scanning..." : "Auto-Detect Screen"}
+                {detecting ? "Scanning..." : scene.id !== 'custom' ? "⊕ Fit to Screen" : "Auto-Detect Screen"}
              </button>
              <button 
                 className={`btn-calibrator btn-manual-adjust ${isEditingCorners ? "active" : ""}`}

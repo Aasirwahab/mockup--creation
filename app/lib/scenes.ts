@@ -153,6 +153,71 @@ export const SCENES: MockupScene[] = [
 
   // ──────────── CUSTOM ────────────
   {
+    id: "luxury-desktop-1",
+    name: "Penthouse Horizon",
+    description: "Penthouse office view with a curved ultrawide monitor",
+    category: "desktop",
+    baseImage: "/mockups/luxury_desktop_1.png",
+    corners: [
+      { x: 0.270, y: 0.225 },
+      { x: 0.825, y: 0.225 },
+      { x: 0.825, y: 0.555 },
+      { x: 0.270, y: 0.555 }
+    ]
+  },
+  {
+    id: "luxury-desktop-2",
+    name: "Classic Library",
+    description: "Classic library setting with dark wood and a high-end display",
+    category: "desktop",
+    baseImage: "/mockups/luxury_desktop_2.png",
+    corners: [
+      { x: 0.295, y: 0.370 },
+      { x: 0.660, y: 0.370 },
+      { x: 0.660, y: 0.600 },
+      { x: 0.295, y: 0.600 }
+    ]
+  },
+  {
+    id: "luxury-desktop-3",
+    name: "Zen Studio",
+    description: "Minimalist Zen workspace with natural materials",
+    category: "desktop",
+    baseImage: "/mockups/luxury_desktop_3.png",
+    corners: [
+      { x: 0.310, y: 0.270 },
+      { x: 0.720, y: 0.270 },
+      { x: 0.720, y: 0.530 },
+      { x: 0.310, y: 0.530 }
+    ]
+  },
+  {
+    id: "luxury-desktop-4",
+    name: "Tech Night",
+    description: "Ultra-modern tech setup with ambient lighting",
+    category: "desktop",
+    baseImage: "/mockups/luxury_desktop_4.png",
+    corners: [
+      { x: 0.175, y: 0.270 },
+      { x: 0.720, y: 0.270 },
+      { x: 0.720, y: 0.520 },
+      { x: 0.175, y: 0.520 }
+    ]
+  },
+  {
+    id: "luxury-desktop-5",
+    name: "Studio Golden Hour",
+    description: "Golden hour creative studio for design professionals",
+    category: "desktop",
+    baseImage: "/mockups/luxury_desktop_5.png",
+    corners: [
+      { x: 0.295, y: 0.175 },
+      { x: 0.710, y: 0.175 },
+      { x: 0.710, y: 0.485 },
+      { x: 0.295, y: 0.485 }
+    ]
+  },
+  {
     id: "custom",
     name: "Custom Photo",
     description: "Upload your own photo and use Auto-Detect or manual calibration",
